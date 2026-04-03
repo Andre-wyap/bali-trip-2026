@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bali Trip · April 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --terracotta: #c97d56; --deep: #2b1f14; --ocean: #2d6e7e;
+    --leaf: #5a7a45; --gold: #d4a84b; --cream: #faf7f2;
+    --food: #8b5e3c;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--deep); min-height: 100vh; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    background: linear-gradient(160deg, #1a3a45 0%, #2d6e7e 40%, #4a7c59 70%, #c97d56 100%);
+    min-height: 290px; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 50px 24px 72px; overflow: hidden; text-align: center;
+  }
+  .hero::before { content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.04) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(255,200,100,0.08) 0%, transparent 50%); }
+  .hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 14px; position: relative; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(38px, 8vw, 70px); color: #fff; font-weight: 700; line-height: 1; position: relative; }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub { margin-top: 14px; font-size: 15px; color: rgba(255,255,255,0.65); letter-spacing: 1px; position: relative; }
+  .hero-badges { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; position: relative; }
+  .badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 100px; padding: 7px 16px; font-size: 13px; color: rgba(255,255,255,0.85); }
+
+  /* WAVE */
+  .wave { margin-top: -2px; line-height: 0; }
+  .wave svg { display: block; }
+
+  /* ── THREE-PILL TOGGLE ── */
+  .toggle-wrap { display: flex; flex-direction: column; align-items: center; padding: 26px 20px 0; }
+  .toggle-pill { display: flex; background: #e8ddd0; border-radius: 100px; padding: 4px; gap: 4px; box-shadow: 0 2px 14px rgba(43,31,20,0.13); }
+  .pill-btn {
+    border: none; background: transparent; border-radius: 100px;
+    padding: 11px 18px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    color: #7a6555; cursor: pointer; transition: all 0.25s ease; white-space: nowrap;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .pill-btn .pill-icon { font-size: 15px; }
+  .pill-btn.active-t   { background: var(--deep); color: #fff; box-shadow: 0 2px 10px rgba(43,31,20,0.25); }
+  .pill-btn.active-nt  { background: #3d6b3a; color: #fff; box-shadow: 0 2px 10px rgba(61,107,58,0.3); }
+  .pill-btn.active-food { background: var(--food); color: #fff; box-shadow: 0 2px 10px rgba(139,94,60,0.35); }
+  .toggle-caption { text-align: center; font-size: 12px; color: #a09080; margin-top: 10px; min-height: 18px; }
+
+  /* NOTICE */
+  .notice-bar { background: #fff8ee; border-left: 3px solid var(--gold); margin: 22px 20px 0; padding: 13px 18px; border-radius: 0 8px 8px 0; font-size: 13px; color: #6b4f2a; line-height: 1.6; max-width: 800px; }
+  .notice-bar strong { color: var(--terracotta); }
+
+  /* CONTAINER */
+  .container { max-width: 800px; margin: 0 auto; padding: 0 20px 60px; }
+
+  /* DAY BLOCK */
+  .day-block { margin-top: 30px; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 20px rgba(43,31,20,0.08); }
+  .day-header { display: flex; align-items: stretch; }
+  .day-number { width: 72px; min-width: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 10px; font-family: 'Playfair Display', serif; }
+  .day-number .num { font-size: 32px; font-weight: 700; line-height: 1; color: #fff; }
+  .day-number .lbl { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-top: 2px; }
+  .day-title-block { flex: 1; padding: 16px 20px; }
+  .day-title-block h2 { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--deep); }
+  .day-title-block .date-line { font-size: 12px; color: #9a8878; margin-top: 3px; }
+  .day-body { background: #fff; padding: 18px 20px; }
+
+  .d1 .day-number { background: var(--ocean); }      .d1 .day-title-block { background: #eef6f8; }
+  .d2 .day-number { background: var(--terracotta); } .d2 .day-title-block { background: #fdf1ea; }
+  .d3 .day-number { background: var(--leaf); }       .d3 .day-title-block { background: #eef4ea; }
+  .d4 .day-number { background: #6b4fa0; }           .d4 .day-title-block { background: #f2eef8; }
+  .d5 .day-number { background: #8a7060; }           .d5 .day-title-block { background: #f4f0ec; }
+
+  /* ACTIVITY */
+  .activity { display: grid; grid-template-columns: 70px 1fr; gap: 0 14px; padding: 13px 0; border-bottom: 1px solid #f0ebe4; }
+  .activity:last-child { border-bottom: none; }
+  .act-time { font-size: 12px; font-weight: 500; color: var(--ocean); padding-top: 2px; white-space: nowrap; }
+  .act-main h3 { font-size: 14.5px; font-weight: 500; color: var(--deep); margin-bottom: 4px; }
+  .act-main p { font-size: 13px; color: #7a6e65; line-height: 1.55; }
+  .act-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .tag { font-size: 11px; padding: 3px 10px; border-radius: 100px; font-weight: 500; }
+  .tag-price { background: #fff3e8; color: var(--terracotta); }
+  .tag-travel { background: #e8f3f7; color: var(--ocean); }
+  .tag-tip { background: #e8f3e8; color: var(--leaf); }
+  .tag-note { background: #f3f0e8; color: #7a6030; }
+  .tag-church { background: #eef0ff; color: #4a4abf; }
+
+  /* TRAVEL CONNECTOR */
+  .travel-connector { display: flex; align-items: center; gap: 10px; padding: 7px 0 7px 84px; font-size: 12px; color: #b0a090; }
+  .travel-connector .line { flex: 1; height: 1px; background: repeating-linear-gradient(90deg, #d4c8bc 0, #d4c8bc 4px, transparent 4px, transparent 8px); }
+
+  /* SWAP BADGE */
+  .swap-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-bottom: 5px; }
+  .swap-badge.is-alt { background: #e8f5e8; color: #3d7a3d; }
+  .swap-badge.is-orig { background: #fff0e8; color: #b05020; }
+
+  /* BUDGET */
+  .budget-card { background: var(--deep); border-radius: 16px; padding: 26px; margin-top: 36px; color: #fff; }
+  .budget-card h2 { font-family: 'Playfair Display', serif; font-size: 21px; font-style: italic; color: var(--gold); margin-bottom: 18px; }
+  .budget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .budget-item { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 13px 15px; }
+  .budget-item .bi-label { font-size: 10px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 5px; }
+  .budget-item .bi-amount { font-size: 16px; font-weight: 500; color: #fff; }
+  .budget-item .bi-note { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 3px; }
+  .budget-total { margin-top: 14px; background: rgba(212,168,75,0.15); border: 1px solid rgba(212,168,75,0.3); border-radius: 10px; padding: 15px 18px; display: flex; justify-content: space-between; align-items: center; }
+  .budget-total .bt-label { font-size: 13px; color: rgba(255,255,255,0.7); }
+  .budget-total .bt-amount { font-size: 21px; font-weight: 700; color: var(--gold); }
+  .budget-disclaimer { margin-top: 12px; font-size: 11px; color: rgba(255,255,255,0.35); line-height: 1.7; }
+
+  /* TIPS */
+  .tips-card { margin-top: 26px; background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 2px 16px rgba(43,31,20,0.07); }
+  .tips-card h2 { font-family: 'Playfair Display', serif; font-size: 19px; margin-bottom: 14px; color: var(--deep); }
+  .tip-row { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0ebe4; font-size: 13px; line-height: 1.6; color: #5a4f47; }
+  .tip-row:last-child { border-bottom: none; }
+  .tip-icon { font-size: 18px; flex-shrink: 0; }
+
+  /* ── FOOD PANEL ── */
+  .food-panel { display: none; }
+  body.food-mode .food-panel { display: block; }
+  body.food-mode .itinerary-panel { display: none; }
+
+  .food-section { margin-top: 28px; }
+  .food-area-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px; border-radius: 12px 12px 0 0;
+    font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700;
+  }
+  .food-area-header .area-icon { font-size: 22px; }
+  .food-area-header .area-tag { font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; margin-left: auto; opacity: 0.7; }
+
+  .area-kuta    .food-area-header { background: #1a3a45; color: #fff; }
+  .area-seminyak .food-area-header { background: var(--terracotta); color: #fff; }
+  .area-canggu  .food-area-header { background: #2d7e6e; color: #fff; }
+  .area-ubud    .food-area-header { background: var(--leaf); color: #fff; }
+  .area-uluwatu .food-area-header { background: #6b4fa0; color: #fff; }
+
+  .food-cards { background: #fff; border-radius: 0 0 12px 12px; box-shadow: 0 2px 16px rgba(43,31,20,0.08); overflow: hidden; }
+
+  .food-card { padding: 16px 18px; border-bottom: 1px solid #f4efe8; }
+  .food-card:last-child { border-bottom: none; }
+
+  .food-card-top { display: flex; align-items: flex-start; gap: 10px; }
+  .food-card-type { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 9px; border-radius: 100px; white-space: nowrap; margin-top: 2px; }
+  .type-cafe { background: #fdf1ea; color: var(--terracotta); }
+  .type-restaurant { background: #eef6f8; color: var(--ocean); }
+  .type-warung { background: #eef4ea; color: var(--leaf); }
+  .type-beachclub { background: #f2eef8; color: #6b4fa0; }
+
+  .food-card-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--deep); }
+  .food-card-vibe { font-size: 12px; color: #a09080; margin-top: 2px; }
+
+  .food-card-desc { font-size: 13px; color: #6a6058; line-height: 1.55; margin-top: 8px; }
+
+  .food-menu { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+  .food-menu-item { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--deep); padding: 4px 0; border-bottom: 1px dashed #ece6de; }
+  .food-menu-item:last-child { border-bottom: none; }
+  .food-menu-item .dish { color: #4a3f36; }
+  .food-menu-item .price { font-weight: 500; color: var(--terracotta); white-space: nowrap; margin-left: 12px; }
+
+  .food-spend { margin-top: 10px; display: flex; align-items: center; gap: 8px; }
+  .food-spend-label { font-size: 11px; color: #a09080; }
+  .food-spend-amount { font-size: 12px; font-weight: 600; background: #fff3e8; color: var(--terracotta); padding: 3px 10px; border-radius: 100px; }
+  .food-spend-note { font-size: 11px; color: #b8a898; }
+
+  /* FOOTER */
+  .footer { text-align: center; padding: 30px 20px; font-size: 12px; color: #b0a090; }
+
+  /* ── TOGGLE VISIBILITY ── */
+  .show-t   { display: block; }
+  .show-nt  { display: none; }
+  body.no-temples .show-t   { display: none; }
+  body.no-temples .show-nt  { display: block; }
+  body.food-mode .show-t    { display: none; }
+  body.food-mode .show-nt   { display: none; }
+
+  .act-t  { display: grid; }
+  .act-nt { display: none; }
+  body.no-temples .act-t  { display: none; }
+  body.no-temples .act-nt { display: grid; }
+
+  .tip-t  { display: flex; }
+  .tip-nt { display: none; }
+  body.no-temples .tip-t  { display: none; }
+  body.no-temples .tip-nt { display: flex; }
+
+  @media (max-width: 500px) {
+    .budget-grid { grid-template-columns: 1fr; }
+    .activity { grid-template-columns: 58px 1fr; }
+    .pill-btn { padding: 10px 12px; font-size: 12px; }
+    .toggle-pill { gap: 3px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">5 Days · 4 Nights · 5 Pax</p>
+  <h1>Bali <em>April</em> 2026</h1>
+  <p class="hero-sub">11 April — 15 April 2026</p>
+  <div class="hero-badges">
+    <div class="badge">🏖️ Seminyak</div>
+    <div class="badge">🛍️ 100 Sunset Mall</div>
+    <div class="badge">🌿 Ubud</div>
+    <div class="badge">🌊 Uluwatu</div>
+    <div class="badge">🥂 FINNS</div>
+  </div>
+</div>
+
+<div class="wave">
+  <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="48">
+    <path d="M0 48L720 0L1440 48V48H0V48Z" fill="#faf7f2"/>
+  </svg>
+</div>
+
+<!-- 3-PILL TOGGLE -->
+<div class="toggle-wrap">
+  <div class="toggle-pill">
+    <button class="pill-btn active-t" id="btn-t" onclick="setMode('temples')">
+      <span class="pill-icon">🛕</span> With Temples
+    </button>
+    <button class="pill-btn" id="btn-nt" onclick="setMode('notemples')">
+      <span class="pill-icon">✝️</span> No Temples
+    </button>
+    <button class="pill-btn" id="btn-food" onclick="setMode('food')">
+      <span class="pill-icon">🍽️</span> Food & Cafés
+    </button>
+  </div>
+  <p class="toggle-caption" id="toggle-caption">Includes Ubud temples &amp; Uluwatu Temple + Kecak Dance</p>
+</div>
+
+<!-- NOTICE -->
+<div class="notice-bar">
+  <strong>📋 Pre-trip:</strong> Malaysian passports = <strong>visa-free</strong> Indonesia (30 days). Pay <strong>Tourism Levy IDR 150,000/pax</strong> at lovebali.baliprov.go.id. Download <strong>All Indonesia</strong> app (mandatory entry form).
+</div>
+
+<!-- ══════════ ITINERARY PANEL ══════════ -->
+<div class="itinerary-panel">
+<div class="container">
+
+  <!-- ════ DAY 1 ════ -->
+  <div class="day-block d1">
+    <div class="day-header">
+      <div class="day-number"><div class="num">1</div><div class="lbl">Day</div></div>
+      <div class="day-title-block">
+        <h2>Arrival — Welcome to Bali</h2>
+        <div class="date-line">Saturday, 11 April 2026 · Stay: Seminyak</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="act-time">Evening</div>
+        <div class="act-main">
+          <h3>🛬 Arrive at Ngurah Rai Airport (DPS)</h3>
+          <p>Clear customs & immigration. Tourism Levy checkpoint if not pre-paid. Tip porter IDR 20,000–30,000 to speed things up.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">Tourism Levy: IDR 150,000/pax</span>
+            <span class="tag tag-note">Group total: IDR 750,000</span>
+          </div>
+        </div>
+      </div>
+      <div class="travel-connector"><div class="line"></div><span>🚗 Airport → Seminyak · ~30–45 min · IDR 150,000–200,000</span><div class="line"></div></div>
+      <div class="activity">
+        <div class="act-time">Evening</div>
+        <div class="act-main">
+          <h3>🏨 Check In — Seminyak Hotel</h3>
+          <p>Freshen up. Recommended: Jl. Kayu Aya / Oberoi strip — central to Seminyak's beach and dining scene.</p>
+          <div class="act-tags"><span class="tag tag-price">Est. IDR 600,000–1,500,000/night</span></div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-time">8:00 PM</div>
+        <div class="act-main">
+          <h3>🍽️ Welcome Dinner — Seminyak</h3>
+          <p>Easy first night — Naughty Nuri's (ribs & martinis), Mama San (Asian fusion), or Motel Mexicola (Mexican & margaritas, lively atmosphere).</p>
+          <div class="act-tags"><span class="tag tag-price">Est. IDR 150,000–300,000/pax with drinks</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ DAY 2 ════ -->
+  <div class="day-block d2">
+    <div class="day-header">
+      <div class="day-number"><div class="num">2</div><div class="lbl">Day</div></div>
+      <div class="day-title-block">
+        <h2>100 Sunset Mall · Seminyak · FINNS Canggu</h2>
+        <div class="date-line">Sunday, 12 April 2026 · Stay: Seminyak</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="act-time">8:30 AM</div>
+        <div class="act-main">
+          <h3>⛪ Sunday Service at 100 Sunset Mall</h3>
+          <p>100 Sunset Mall hosts Sunday church services in its event spaces. Arrive early to confirm schedule with your driver. A great way to start the day before heading to the theme park.</p>
+          <div class="act-tags">
+            <span class="tag tag-church">✝️ Sunday Service</span>
+            <span class="tag tag-note">📍 100 Sunset Mall, Kuta, Bali</span>
+          </div>
+        </div>
+      </div>
+      <div class="travel-connector"><div class="line"></div><span>🚗 Seminyak → 100 Sunset Mall · ~30–40 min</span><div class="line"></div></div>
+      <div class="activity">
+        <div class="act-time">11:00 AM</div>
+        <div class="act-main">
+          <h3>🎡 Trans Studio Bali — Indoor Theme Park (100 Sunset Mall)</h3>
+          <p>Bali's largest indoor theme park — perfect right after service. Boomerang Coaster (rooftop), Flying Over Indonesia (8K virtual paragliding), Formula Kart, iFly indoor skydiving, Ninja Course, zombie zones & live stunt shows. Plan 4–5 hrs.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">~IDR 350,000–450,000/pax · 5 pax: IDR 1,750,000–2,250,000</span>
+            <span class="tag tag-note">Opens 11 AM daily</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ALTERNATIVES for non-theme-park folks ── -->
+      <div class="activity">
+        <div class="act-time">11:00 AM</div>
+        <div class="act-main">
+          <div class="swap-badge is-alt">🔀 Alternatives — skip the theme park</div>
+          <h3>🌊 Waterbom Bali — Asia's #1 Water Park</h3>
+          <p>Right in the heart of Kuta — slides ranging from chilled lazy river to adrenaline-pumping Superbowl. Much more outdoor and refreshing than an indoor theme park. Plan 3–4 hrs. Book online for a discount.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">~IDR 430,000–580,000/pax · 5 pax: IDR 2,150,000–2,900,000</span>
+            <span class="tag tag-note">📍 Jl. Kartika Plaza, Kuta · ~10 min from 100 Sunset Mall</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-time">11:00 AM</div>
+        <div class="act-main">
+          <div class="swap-badge is-alt">🔀 Or — chill beach morning</div>
+          <h3>🏄 Kuta Beach + Beginner Surf Lesson</h3>
+          <p>Kuta Beach is Bali's most beginner-friendly surf spot — gentle, consistent waves and dozens of surf schools right on the sand. 1.5 hr group lesson typically includes board, rash guard & instructor. Then grab lunch at one of the beachfront warungs.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">Surf lesson: ~IDR 150,000–250,000/pax</span>
+            <span class="tag tag-tip">💡 Book with Rip Curl School of Surf or any beach-front school</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-time">11:00 AM</div>
+        <div class="act-main">
+          <div class="swap-badge is-alt">🔀 Or — shopping & spa</div>
+          <h3>🛍️ Beachwalk Shopping Center + Bali Massage</h3>
+          <p>Kuta's premium open-air mall with international brands, food court, and sea views. Follow up with a traditional Balinese massage at any of the dozens of spas along Poppies Lane I or II — ~IDR 100,000–150,000/hr. No booking needed for most.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">Shopping: budget as needed · Massage: ~IDR 100,000–150,000/hr</span>
+            <span class="tag tag-note">📍 Beachwalk: Jl. Pantai Kuta · 5 min walk from Kuta Beach</span>
+          </div>
+        </div>
+      </div>
+      <!-- ── end alternatives ── -->
+
+      <div class="travel-connector"><div class="line"></div><span>🚗 Kuta area → Seminyak · ~20–30 min</span><div class="line"></div></div>
+      <div class="activity">
+        <div class="act-time">4:00 PM</div>
+        <div class="act-main">
+          <h3>🛍️ Seminyak Oberoi Strip — Golden Hour</h3>
+          <p>Walk Jalan Kayu Aya for boutique shopping & cafes. Grab pre-FINNS drinks at Revolver Espresso or a beachside café.</p>
+          <div class="act-tags"><span class="tag tag-price">Free · drinks IDR 80,000–150,000/pax</span></div>
+        </div>
+      </div>
+      <div class="travel-connector"><div class="line"></div><span>🚗 Seminyak → FINNS Canggu · ~15–25 min</span><div class="line"></div></div>
+      <div class="activity">
+        <div class="act-time">5:30 PM</div>
+        <div class="act-main">
+          <h3>🏖️ FINNS Beach Club — Sunset, Canggu</h3>
+          <p>World-famous beach club on Berawa Beach. 3 infinity pools, 11 bars, sunset DJ sets. FREE entry to bar & restaurant areas. Daybeds need min. spend (IDR 1.5M–2M, fully redeemable as F&B). Happy Hour 2-for-1. Sunset ~6:30–7 PM.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">Bar area: FREE entry</span>
+            <span class="tag tag-price">Daybed: IDR 1,500,000 min. spend</span>
+            <span class="tag tag-note">Est. group F&B: IDR 1,500,000–3,000,000</span>
+          </div>
+        </div>
+      </div>
+      <div class="travel-connector"><div class="line"></div><span>🚗 FINNS → Seminyak · ~20–30 min</span><div class="line"></div></div>
+    </div>
+  </div>
+
+  <!-- ════ DAY 3 — WITH TEMPLES ════ -->
+  <div class="day-block d3 show-t">
+    <div class="day-header">
+      <div class="day-number"><div class="num">3</div><div class="lbl">Day</div></div>
+      <div class="day-title-block">
+        <h2>Ubud — Waterfalls, Jungle & Temples</h2>
+        <div class="date-line">Monday, 13 April 2026 · Stay: Seminyak</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="act-time">7:30 AM</div>
+        <div class="act-main">
+          <h3>🚗 Hotel Pickup — Depart for Ubud</h3>
+          <p>Charter a private van with driver-guide for 5 pax. Agree full-day rate upfront. Bring cash IDR & sunscreen.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">Van + driver: IDR 700,000–1,000,000/day</span>
+            <span class="tag tag-travel">Seminyak → Ubud: ~1.5 hrs</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-time">9:00 AM</div>
+        <div class="act-main">
+          <h3>💧 Tegenungan Waterfall</h3>
+          <p>Swim at the base, photos from viewing platforms. Arrive early before crowds. Short & beautiful stop.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">IDR 30,000/pax · 5 pax: IDR 150,000</span>
+            <span class="tag tag-note">~45 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="travel-connector"><div class="line"></div><span>🚗 Waterfall → Monkey Forest · ~20 min</span><div class="line"></div></div>
+      <div class="activity">
+        <div class="act-time">10:30 AM</div>
+        <div class="act-main">
+          <h3>🐒 Sacred Monkey Forest Sanctuary</h3>
+          <p>700+ macaques in ancient jungle. Secure your belongings — monkeys are cheeky. Sarong provided at entrance.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">IDR 100,000/pax · 5 pax: IDR 500,000</span>
+            <span class="tag tag-note">~1 hr</span>
+          </div>
+        </div>
+      </div>
+      <div class="travel-connector"><div class="line"></div><span>🚗 Monkey Forest → Ubud Market · ~5 min</span><div class="line"></div></div>
+      <div class="activity">
+        <div class="act-time">12:00 PM</div>
+        <div class="act-main">
+          <h3>🛍️ Ubud Art Market + Lunch</h3>
+          <p>Browse handicrafts, batik, wood carvings. Lunch at a scenic warung with rice field view nearby.</p>
+          <div class="act-tags"><span class="tag tag-price">Lunch: IDR 80,000–200,000/pax</span></div>
+        </div>
+      </div>
+      <div class="travel-connector"><div class="line"></div><span>🚗 Ubud → Tegalalang · ~20 min</span><div class="line"></div></div>
+      <div class="activity">
+        <div class="act-time">2:30 PM</div>
+        <div class="act-main">
+          <h3>🌾 Tegalalang Rice Terrace + Bali Swing</h3>
+          <p>UNESCO-recognized rice terraces. Bali Swing launches you 40m above the paddies for an insane photo. Bali's most iconic view.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">Terrace: IDR 50,000/pax · Swing: IDR 225,000/pax</span>
+            <span class="tag tag-note">~1.5–2 hrs · 5 pax swing total: IDR 1,125,000</span>
+          </div>
+        </div>
+      </div>
+      <div class="travel-connector"><div class="line"></div><span>🚗 Tegalalang → Tirta Empul · ~25 min</span><div class="line"></div></div>
+      <div class="activity">
+        <div class="act-time">4:30 PM</div>
+        <div class="act-main">
+          <div class="swap-badge is-orig">🛕 Temple</div>
+          <h3>🕌 Pura Tirta Empul — Holy Spring Temple</h3>
+          <p>Sacred temple with holy spring purification pools. Observe or participate in the melukat cleansing ritual. Deeply beautiful cultural experience.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">IDR 75,000/pax · 5 pax: IDR 375,000</span>
+            <span class="tag tag-note">~45 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="travel-connector"><div class="line"></div><span>🚗 Ubud → Seminyak · ~1.5–2 hrs</span><div class="line"></div></div>
+      <div class="activity">
+        <div class="act-time">7:30 PM</div>
+        <div class="act-main">
+          <h3>🍹 Back at Hotel — Rest & Dinner</h3>
+          <p>Rest up. Dinner in Seminyak — La Lucciola (beachside) or Merah Putih.</p>
+          <div class="act-tags"><span class="tag tag-price">Est. IDR 120,000–250,000/pax</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ DAY 3 — NO TEMPLES (no monkey forest, no ATV) ════ -->
+  <div class="day-block d3 show-nt">
+    <div class="day-header">
+      <div class="day-number"><div class="num">3</div><div class="lbl">Day</div></div>
+      <div class="day-title-block">
+        <h2>Ubud — Twin Waterfalls, Café Hopping & Kintamani</h2>
+        <div class="date-line">Monday, 13 April 2026 · Stay: Seminyak</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="act-time">7:30 AM</div>
+        <div class="act-main">
+          <h3>🚗 Hotel Pickup — Depart for Ubud</h3>
+          <p>Charter a private van with driver-guide for 5 pax. Agree full-day rate upfront. Bring cash IDR, sunscreen & light jacket for the highlands.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">Van + driver: IDR 700,000–1,000,000/day</span>
+            <span class="tag tag-travel">Seminyak → Ubud: ~1.5 hrs</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-time">9:00 AM</div>
+        <div class="act-main">
+          <div class="swap-badge is-alt">✅ No monkeys · No ATV</div>
+          <h3>🌊 Tukad Cepung — Hidden Cave Waterfall</h3>
+          <p>Walk through a narrow canyon gorge where shafts of light break through the rock into a magical waterfall pool below. One of Bali's most photogenic spots and far less crowded than Tegenungan. Short 15-min river walk each way. No monkeys, no vendors, pure magic.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">IDR 20,000/pax · 5 pax: IDR 100,000</span>
+            <span class="tag tag-note">~1.5 hrs incl. trek</span>
+            <span class="tag tag-tip">Wear sandals you can get wet</span>
+          </div>
+        </div>
+      </div>
+      <div class="travel-connector"><div class="line"></div><span>🚗 Tukad Cepung → Kanto Lampo Waterfall · ~20 min</span><div class="line"></div></div>
+      <div class="activity">
+        <div class="act-time">11:00 AM</div>
+        <div class="act-main">
+          <div class="swap-badge is-alt">✅ No monkeys · No ATV</div>
+          <h3>💦 Kanto Lampo Waterfall — Curtain Falls</h3>
+          <p>A unique curtain-style waterfall you can walk behind and stand inside. Instagram gold. Short 10-min trek down stone steps to reach it. Very different look to Tukad Cepung — doing both back-to-back makes a great waterfall double feature.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">IDR 20,000/pax · 5 pax: IDR 100,000</span>
+            <span class="tag tag-note">~45 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="travel-connector"><div class="line"></div><span>🚗 Kanto Lampo → Ubud town · ~25 min</span><div class="line"></div></div>
+      <div class="activity">
+        <div class="act-time">12:30 PM</div>
+        <div class="act-main">
+          <h3>☕ Café Hop — Ubud Town</h3>
+          <p>Ubud's café scene is world-class. Hit 2–3 spots along Jl. Hanoman or Jl. Raya Pengosekan: <strong>Watercress Ubud</strong> (farm-to-table brunch, rice field view, smoothie bowls, smashed avo) → <strong>Pison Ubud</strong> (excellent coffee, brioche french toast, beautiful interiors) → <strong>Melali Ubud</strong> (Moroccan-style, colorful falafel bowls, laid-back cocktail vibes). Ubud Market browse in between.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">IDR 80,000–150,000/pax per café</span>
+            <span class="tag tag-note">~1.5–2 hrs café hopping</span>
+          </div>
+        </div>
+      </div>
+      <div class="travel-connector"><div class="line"></div><span>🚗 Ubud → Tegalalang · ~20 min north</span><div class="line"></div></div>
+      <div class="activity">
+        <div class="act-time">2:30 PM</div>
+        <div class="act-main">
+          <h3>🌾 Tegalalang Rice Terrace + Bali Swing</h3>
+          <p>UNESCO-recognized rice terraces. Bali Swing launches you 40m above the paddies. Bali's most iconic view. For a more peaceful alternative, ask your driver to stop at <strong>Mupu Rice Terrace</strong> (right next to Tegalalang) — same beauty, way fewer crowds.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">Terrace: IDR 50,000/pax · Swing: IDR 225,000/pax</span>
+            <span class="tag tag-note">~1.5–2 hrs · 5 pax swing total: IDR 1,125,000</span>
+          </div>
+        </div>
+      </div>
+      <div class="travel-connector"><div class="line"></div><span>🚗 Tegalalang → Kintamani · ~30 min</span><div class="line"></div></div>
+      <div class="activity">
+        <div class="act-time">4:30 PM</div>
+        <div class="act-main">
+          <div class="swap-badge is-alt">✅ Replaces temple</div>
+          <h3>🌋 Kintamani Caldera — Mount Batur Viewpoint + Café</h3>
+          <p>Drive up into the highlands to the Kintamani caldera rim. Dramatic panorama over Mount Batur volcano and Lake Batur below. Stop at <strong>Vedzpresso Coffee</strong> — a tiny highland café perched literally on the caldera edge with jaw-dropping views and great local Kintamani coffee. Zero temples, 100% nature.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">Vedzpresso: IDR 30,000–60,000/drink</span>
+            <span class="tag tag-note">~45 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="travel-connector"><div class="line"></div><span>🚗 Kintamani → Seminyak · ~2 hrs (highland scenic route)</span><div class="line"></div></div>
+      <div class="activity">
+        <div class="act-time">7:30 PM</div>
+        <div class="act-main">
+          <h3>🍹 Back at Hotel — Rest & Dinner</h3>
+          <p>Rest up. Dinner in Seminyak — La Lucciola, Merah Putih, or Motel Mexicola for a lively end to the day.</p>
+          <div class="act-tags"><span class="tag tag-price">Est. IDR 120,000–250,000/pax</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ DAY 4 — WITH TEMPLES ════ -->
+  <div class="day-block d4 show-t">
+    <div class="day-header">
+      <div class="day-number"><div class="num">4</div><div class="lbl">Day</div></div>
+      <div class="day-title-block">
+        <h2>Uluwatu — Cliffs, Sunset & Kecak Dance</h2>
+        <div class="date-line">Tuesday, 14 April 2026 · Stay: Uluwatu</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="act-time">9:00 AM</div>
+        <div class="act-main">
+          <h3>🏨 Check Out + GWK Cultural Park</h3>
+          <p>Check out Seminyak. Stop at Garuda Wisnu Kencana (GWK) — massive 122m Vishnu statue, iconic Bali landmark.</p>
+          <div class="act-tags">
+            <span class="tag tag-travel">Seminyak → Uluwatu via GWK: ~1–1.5 hrs</span>
+            <span class="tag tag-price">GWK: IDR 125,000/pax · 5 pax: IDR 625,000</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-time">11:00 AM</div>
+        <div class="act-main">
+          <h3>🏄 Padang Padang Beach</h3>
+          <p>Beautiful small cove tucked under limestone cliffs — perfect for swimming & sunbathing.</p>
+          <div class="act-tags"><span class="tag tag-price">IDR 20,000/pax · ~1–2 hrs</span></div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-time">1:00 PM</div>
+        <div class="act-main">
+          <h3>🍽️ Lunch — Uluwatu Cliff View</h3>
+          <p>Single Fin, Ulu Cliff House, or Sundays Beach Club for epic ocean views. Book ahead.</p>
+          <div class="act-tags"><span class="tag tag-price">Est. IDR 150,000–400,000/pax</span></div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-time">3:00 PM</div>
+        <div class="act-main">
+          <h3>🏨 Check In — Uluwatu Villa / Hotel</h3>
+          <p>Clifftop villa with ocean views — worth it for one night. Drop bags and refresh.</p>
+          <div class="act-tags"><span class="tag tag-price">Est. IDR 800,000–2,000,000+/night</span></div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-time">5:00 PM</div>
+        <div class="act-main">
+          <div class="swap-badge is-orig">🛕 Temple</div>
+          <h3>🌅 Uluwatu Temple + Kecak Fire Dance</h3>
+          <p>Pura Luhur Uluwatu on 70m ocean cliffs. Kecak Fire Dance at sunset (6–7 PM) — fire, percussion chorus & Ramayana story. One of the most spectacular performances in Southeast Asia.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">IDR 150,000/pax · 5 pax: IDR 750,000</span>
+            <span class="tag tag-tip">⚠️ Monkeys grab glasses & earrings here too!</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-time">8:00 PM</div>
+        <div class="act-main">
+          <h3>🦞 Dinner — Jimbaran Seafood Beach</h3>
+          <p>Grilled seafood on the sand at Jimbaran Bay — candles, live music, classic Bali beach dining.</p>
+          <div class="act-tags"><span class="tag tag-price">Est. IDR 150,000–300,000/pax</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ DAY 4 — NO TEMPLES ════ -->
+  <div class="day-block d4 show-nt">
+    <div class="day-header">
+      <div class="day-number"><div class="num">4</div><div class="lbl">Day</div></div>
+      <div class="day-title-block">
+        <h2>Uluwatu — Secret Beaches, Cliffs & Sunset</h2>
+        <div class="date-line">Tuesday, 14 April 2026 · Stay: Uluwatu</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="act-time">9:00 AM</div>
+        <div class="act-main">
+          <h3>🏨 Check Out + Melasti Beach</h3>
+          <p>Check out Seminyak. Stop at Melasti Beach en route — pristine white sand accessed via a dramatic cliff road. One of Bali's most beautiful beaches.</p>
+          <div class="act-tags">
+            <span class="tag tag-travel">Seminyak → Uluwatu: ~1–1.5 hrs</span>
+            <span class="tag tag-price">Melasti: free (parking IDR 10,000)</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-time">11:00 AM</div>
+        <div class="act-main">
+          <div class="swap-badge is-alt">✅ No temples</div>
+          <h3>🌊 Nyang Nyang Beach — Bali's Most Secluded Shore</h3>
+          <p>Long pristine white-sand beach under dramatic limestone cliffs — 20-min staircase trek to reach. Almost zero crowds, pure nature. No temples whatsoever.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">IDR 20,000/pax · ~1.5–2 hrs</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-time">1:00 PM</div>
+        <div class="act-main">
+          <h3>🍽️ Lunch — Single Fin / Ulu Cliff House</h3>
+          <p>Legendary cliff-top spots with breathtaking Indian Ocean views and surf breaks below. Book ahead.</p>
+          <div class="act-tags"><span class="tag tag-price">Est. IDR 150,000–350,000/pax</span></div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-time">3:00 PM</div>
+        <div class="act-main">
+          <h3>🏨 Check In — Uluwatu Villa / Hotel</h3>
+          <p>Clifftop villa with ocean views — worth it for one night. Drop bags and refresh.</p>
+          <div class="act-tags"><span class="tag tag-price">Est. IDR 800,000–2,000,000+/night</span></div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-time">4:30 PM</div>
+        <div class="act-main">
+          <div class="swap-badge is-alt">✅ No temples</div>
+          <h3>🌅 Karma Beach + Thomas Beach — Sunset</h3>
+          <p>Thomas Beach: secluded white-sand cove for swimming. Karma Beach: free gondola access from Karma Kandara — world-class beach with spectacular golden-hour skies. No temples, pure paradise.</p>
+          <div class="act-tags">
+            <span class="tag tag-price">Thomas: IDR 20,000/pax · Karma: ~IDR 200,000/pax min. spend (F&B credited)</span>
+            <span class="tag tag-note">Sunset ~6:15–6:45 PM</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-time">8:00 PM</div>
+        <div class="act-main">
+          <h3>🦞 Dinner — Jimbaran Seafood Beach</h3>
+          <p>Grilled seafood on the sand at Jimbaran Bay — candles, live music, the quintessential Bali beach dining experience.</p>
+          <div class="act-tags"><span class="tag tag-price">Est. IDR 150,000–300,000/pax</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ DAY 5 ════ -->
+  <div class="day-block d5">
+    <div class="day-header">
+      <div class="day-number"><div class="num">5</div><div class="lbl">Day</div></div>
+      <div class="day-title-block">
+        <h2>Departure Day</h2>
+        <div class="date-line">Wednesday, 15 April 2026 · Fly Home</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="act-time">Morning</div>
+        <div class="act-main">
+          <h3>☀️ Last Morning in Bali</h3>
+          <p>Final swim, last nasi goreng, or catch sunrise from the cliffs. Check out by 11–12 PM.</p>
+        </div>
+      </div>
+      <div class="travel-connector"><div class="line"></div><span>🚗 Uluwatu → Ngurah Rai Airport · ~30–45 min</span><div class="line"></div></div>
+      <div class="activity">
+        <div class="act-time">Afternoon</div>
+        <div class="act-main">
+          <h3>✈️ Depart Bali (DPS)</h3>
+          <p>Arrive 2–3 hours before departure. Grab Bali coffee & snacks at duty-free. Safe travels!</p>
+          <div class="act-tags"><span class="tag tag-travel">Uluwatu → DPS: ~30–45 min</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUDGET WITH TEMPLES -->
+  <div class="budget-card show-t">
+    <h2>Estimated Group Budget — With Temples</h2>
+    <div class="budget-grid">
+      <div class="budget-item"><div class="bi-label">Tourism Levy</div><div class="bi-amount">IDR 750,000</div><div class="bi-note">IDR 150k × 5 pax</div></div>
+      <div class="budget-item"><div class="bi-label">Trans Studio (Day 2)</div><div class="bi-amount">IDR 1,750,000–2,250,000</div><div class="bi-note">IDR 350–450k/pax</div></div>
+      <div class="budget-item"><div class="bi-label">FINNS Beach Club</div><div class="bi-amount">IDR 1,500,000–3,000,000</div><div class="bi-note">F&B only</div></div>
+      <div class="budget-item"><div class="bi-label">Ubud Tickets (Day 3)</div><div class="bi-amount">IDR 2,400,000</div><div class="bi-note">Waterfall + Monkey Forest + Rice Terrace + Swing + Temple</div></div>
+      <div class="budget-item"><div class="bi-label">Private Van (Day 3)</div><div class="bi-amount">IDR 700,000–1,000,000</div><div class="bi-note">Full day</div></div>
+      <div class="budget-item"><div class="bi-label">GWK + Uluwatu Kecak</div><div class="bi-amount">IDR 1,375,000</div><div class="bi-note">Day 4 × 5 pax</div></div>
+      <div class="budget-item"><div class="bi-label">Meals — All Days</div><div class="bi-amount">IDR 3,500,000–6,000,000</div><div class="bi-note">~IDR 150k/pax/meal</div></div>
+      <div class="budget-item"><div class="bi-label">Transport (Grab / Charter)</div><div class="bi-amount">IDR 800,000–1,500,000</div><div class="bi-note">Excl. Ubud van</div></div>
+    </div>
+    <div class="budget-total">
+      <div class="bt-label">Group of 5, excl. flights & hotels</div>
+      <div class="bt-amount">IDR 12M–17M</div>
+    </div>
+    <div class="budget-disclaimer">* Per person: ~IDR 2,400,000–3,400,000 (≈ MYR 680–960). 1 MYR ≈ IDR 3,500. Estimates only.</div>
+  </div>
+
+  <!-- BUDGET NO TEMPLES -->
+  <div class="budget-card show-nt">
+    <h2>Estimated Group Budget — No Temples</h2>
+    <div class="budget-grid">
+      <div class="budget-item"><div class="bi-label">Tourism Levy</div><div class="bi-amount">IDR 750,000</div><div class="bi-note">IDR 150k × 5 pax</div></div>
+      <div class="budget-item"><div class="bi-label">Trans Studio (Day 2)</div><div class="bi-amount">IDR 1,750,000–2,250,000</div><div class="bi-note">IDR 350–450k/pax</div></div>
+      <div class="budget-item"><div class="bi-label">FINNS Beach Club</div><div class="bi-amount">IDR 1,500,000–3,000,000</div><div class="bi-note">F&B only</div></div>
+      <div class="budget-item"><div class="bi-label">Ubud Tickets (Day 3)</div><div class="bi-amount">IDR 1,575,000</div><div class="bi-note">2 Waterfalls + Rice Terrace + Swing (no temple, no monkey forest)</div></div>
+      <div class="budget-item"><div class="bi-label">Private Van (Day 3)</div><div class="bi-amount">IDR 700,000–1,000,000</div><div class="bi-note">Full day</div></div>
+      <div class="budget-item"><div class="bi-label">Uluwatu Beaches (Day 4)</div><div class="bi-amount">IDR 600,000–800,000</div><div class="bi-note">Nyang Nyang + Thomas + Karma × 5 pax</div></div>
+      <div class="budget-item"><div class="bi-label">Meals — All Days</div><div class="bi-amount">IDR 3,500,000–6,000,000</div><div class="bi-note">~IDR 150k/pax/meal</div></div>
+      <div class="budget-item"><div class="bi-label">Transport (Grab / Charter)</div><div class="bi-amount">IDR 800,000–1,500,000</div><div class="bi-note">Excl. Ubud van</div></div>
+    </div>
+    <div class="budget-total">
+      <div class="bt-label">Group of 5, excl. flights & hotels</div>
+      <div class="bt-amount">IDR 10M–15M</div>
+    </div>
+    <div class="budget-disclaimer">* Per person: ~IDR 2,000,000–3,000,000 (≈ MYR 570–860). Saves on temple, GWK & Kecak fees. 1 MYR ≈ IDR 3,500. Estimates only.</div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips-card">
+    <h2>🗺️ Practical Tips</h2>
+    <div class="tip-row"><span class="tip-icon">💳</span><span><strong>Cash is king.</strong> Exchange MYR to IDR at Seminyak or Central Kuta money changers. Most attractions don't accept card. ATMs charge fees.</span></div>
+    <div class="tip-row"><span class="tip-icon">📱</span><span><strong>Get a local SIM.</strong> Telkomsel or XL Axiata at the airport arrival hall (IDR 100,000–150,000 with data). Use Grab for transport.</span></div>
+    <div class="tip-row tip-t"><span class="tip-icon">🧵</span><span><strong>Temple dress code.</strong> Sarong & sash required (provided at entrances or buy for IDR 25,000 each). Shoulders must be covered.</span></div>
+    <div class="tip-row tip-nt"><span class="tip-icon">👙</span><span><strong>Beach packing.</strong> Swimwear, reef-safe sunscreen, water shoes for rocky spots (Nyang Nyang, waterfall treks). No dress code needed!</span></div>
+    <div class="tip-row"><span class="tip-icon">☀️</span><span><strong>April weather.</strong> Tail end of wet season — warm 27–32°C with possible afternoon showers. Light jacket for Ubud's highlands.</span></div>
+    <div class="tip-row"><span class="tip-icon">🚗</span><span><strong>Charter vans smartly.</strong> Innova or Hiace with driver-guide for full-day trips (IDR 700k–1M). Always agree on the rate before you leave.</span></div>
+    <div class="tip-row"><span class="tip-icon">🏖️</span><span><strong>FINNS tip.</strong> Book a daybed online for premium pool access. Walk-in bar areas are free — still a world-class sunset spot.</span></div>
+    <div class="tip-row tip-t"><span class="tip-icon">🐒</span><span><strong>Monkey Forest & Uluwatu.</strong> Remove sunglasses, earrings & loose accessories — monkeys will grab them!</span></div>
+    <div class="tip-row tip-nt"><span class="tip-icon">🌊</span><span><strong>Waterfall trek tip.</strong> Both Tukad Cepung and Kanto Lampo involve short descents — wear grippy sandals or shoes you can get wet.</span></div>
+  </div>
+
+</div>
+</div>
+<!-- END ITINERARY PANEL -->
+
+<!-- ══════════ FOOD PANEL ══════════ -->
+<div class="food-panel">
+<div class="container">
+
+  <!-- ── KUTA ── -->
+  <div class="food-section">
+    <div class="food-area area-kuta">
+      <div class="food-area-header">
+        <span class="area-icon">🏄</span>
+        <span>Kuta &amp; Tuban</span>
+        <span class="area-tag">Budget Eats · Beach Vibes</span>
+      </div>
+      <div class="food-cards">
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-restaurant">Restaurant</span>
+            <div>
+              <div class="food-card-name">Naughty Nuri's Warung</div>
+              <div class="food-card-vibe">Legendary BBQ ribs & martinis · Casual · Iconic</div>
+            </div>
+          </div>
+          <p class="food-card-desc">A Bali institution since 1995. Anthony Bourdain declared their martinis the best outside New York. Famous for Indonesian BBQ pork ribs — messy, saucy and incredible. Casual open-air warung feel.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🍖 BBQ Pork Ribs (half rack)</span><span class="price">IDR 120,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍖 BBQ Pork Ribs (full rack)</span><span class="price">IDR 200,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍸 Naughty Martini</span><span class="price">IDR 80,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍚 Nasi Goreng</span><span class="price">IDR 55,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍺 Bintang Beer</span><span class="price">IDR 40,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 180,000–280,000</span>
+            <span class="food-spend-note">with drinks</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-cafe">Café</span>
+            <div>
+              <div class="food-card-name">Revolver Espresso</div>
+              <div class="food-card-vibe">Third-wave coffee · Hipster · Tiny & cool</div>
+            </div>
+          </div>
+          <p class="food-card-desc">The café that changed Bali's coffee scene. Tiny hidden laneway entrance, always buzzing. Excellent single-origin espresso and great light bites. Multiple locations: Seminyak, Canggu & Kuta.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">☕ Flat White / Latte</span><span class="price">IDR 45,000–55,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥑 Smashed Avocado Toast</span><span class="price">IDR 85,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥗 Grain Salad (pumpkin, ancient grain)</span><span class="price">IDR 95,000</span></div>
+            <div class="food-menu-item"><span class="dish">🧇 Granola Bowl</span><span class="price">IDR 70,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 100,000–160,000</span>
+            <span class="food-spend-note">coffee + bites</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SEMINYAK ── -->
+  <div class="food-section">
+    <div class="food-area area-seminyak">
+      <div class="food-area-header">
+        <span class="area-icon">🌅</span>
+        <span>Seminyak</span>
+        <span class="area-tag">Trendy · Beachside · Upscale</span>
+      </div>
+      <div class="food-cards">
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-restaurant">Restaurant</span>
+            <div>
+              <div class="food-card-name">Mama San</div>
+              <div class="food-card-vibe">Asian fusion · Beautiful interiors · Date night vibes</div>
+            </div>
+          </div>
+          <p class="food-card-desc">Sophisticated Asian fusion in a beautiful two-story colonial shophouse. Wooden interiors, classic chandeliers. Signature dishes like Hainanese Chicken and Charsiu Pork Belly. One of Seminyak's most loved restaurants.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🍗 Hainanese Chicken Rice</span><span class="price">IDR 130,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥩 Charsiu Pork Belly</span><span class="price">IDR 145,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍜 Pho Bo Noodle Soup</span><span class="price">IDR 120,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍸 Signature Cocktail</span><span class="price">IDR 95,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 200,000–350,000</span>
+            <span class="food-spend-note">mains + drinks</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-restaurant">Restaurant</span>
+            <div>
+              <div class="food-card-name">Motel Mexicola</div>
+              <div class="food-card-vibe">Mexican · Margaritas · Lively &amp; colourful</div>
+            </div>
+          </div>
+          <p class="food-card-desc">One of Bali's most fun restaurants — colourful Mexican décor, banging margaritas and great tacos. The vibe goes from lively dinner to full-on dance floor. Perfect for a group night out.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🌮 Tacos (3 pcs) — chicken / beef / veggie</span><span class="price">IDR 90,000–110,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥑 Guacamole + Chips</span><span class="price">IDR 75,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍹 Classic Margarita</span><span class="price">IDR 110,000</span></div>
+            <div class="food-menu-item"><span class="dish">🌯 Quesadilla</span><span class="price">IDR 95,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 200,000–350,000</span>
+            <span class="food-spend-note">food + 2 drinks</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-cafe">Café</span>
+            <div>
+              <div class="food-card-name">Watercress Seminyak</div>
+              <div class="food-card-vibe">Farm-to-table · Brunch icon · Tropical garden</div>
+            </div>
+          </div>
+          <p class="food-card-desc">One of Bali's most beloved cafés. Local farmer-partnered produce, abundant menu from smoothie bowls to burgers. Warm tropical energy, great for a long brunch. Also in Canggu and Ubud.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🥣 Smoothie Bowl (pitaya / acai)</span><span class="price">IDR 85,000–95,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥑 Smashed Avo & Watercress Toast</span><span class="price">IDR 100,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍳 Benny Brunch (eggs benedict)</span><span class="price">IDR 110,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥤 Cold-pressed Juice</span><span class="price">IDR 55,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 130,000–200,000</span>
+            <span class="food-spend-note">brunch + coffee/juice</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-restaurant">Restaurant</span>
+            <div>
+              <div class="food-card-name">La Lucciola</div>
+              <div class="food-card-vibe">Italian · Beachfront · Romantic sunset dinners</div>
+            </div>
+          </div>
+          <p class="food-card-desc">Iconic beachfront restaurant with beautiful ocean views. Italian and Mediterranean menu — great pasta, wood-fired dishes and cocktails. Best at sunset. One of Seminyak's most scenic dining spots.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🍝 House-made Pasta (daily special)</span><span class="price">IDR 140,000–180,000</span></div>
+            <div class="food-menu-item"><span class="dish">🐟 Grilled Fresh Fish of the Day</span><span class="price">IDR 200,000–280,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥗 Burrata & Heirloom Tomato Salad</span><span class="price">IDR 120,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍷 Glass of Wine</span><span class="price">IDR 120,000–180,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 280,000–450,000</span>
+            <span class="food-spend-note">mains + drinks</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CANGGU ── -->
+  <div class="food-section">
+    <div class="food-area area-canggu">
+      <div class="food-area-header">
+        <span class="area-icon">🌊</span>
+        <span>Canggu</span>
+        <span class="area-tag">Surf Town · Café Culture · Global Eats</span>
+      </div>
+      <div class="food-cards">
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-cafe">Café</span>
+            <div>
+              <div class="food-card-name">Milk & Madu Canggu</div>
+              <div class="food-card-vibe">Family-friendly · All-day · Community hub</div>
+            </div>
+          </div>
+          <p class="food-card-desc">Buzzing all-day café loved by everyone. Wood-fired pizzas, burgers, smoothie bowls, Nutella pancake stacks. Live music nights, great energy. One of Canggu's most popular spots — also has an Ubud branch.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🥞 Nutella Pancake Stack</span><span class="price">IDR 95,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍕 Wood-fired Pizza (Margherita)</span><span class="price">IDR 120,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍔 Classic Burger + Fries</span><span class="price">IDR 130,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥣 Tropical Smoothie Bowl</span><span class="price">IDR 80,000</span></div>
+            <div class="food-menu-item"><span class="dish">☕ Flat White</span><span class="price">IDR 45,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 130,000–200,000</span>
+            <span class="food-spend-note">meal + coffee</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-restaurant">Restaurant</span>
+            <div>
+              <div class="food-card-name">Lulu Bistrot</div>
+              <div class="food-card-vibe">French bistro · Natural wine · Elegant casual</div>
+            </div>
+          </div>
+          <p class="food-card-desc">A proper French bistro in Canggu — classic French cooking with local Bali ingredients. Pâté de campagne, tarte aux pommes, natural wines. Sophisticated but relaxed. A welcome break from smoothie bowls.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🥩 Steak Frites</span><span class="price">IDR 220,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥗 Salade Niçoise</span><span class="price">IDR 130,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍮 Crème Brûlée</span><span class="price">IDR 80,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍷 Glass of Natural Wine</span><span class="price">IDR 150,000–200,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 280,000–420,000</span>
+            <span class="food-spend-note">2 courses + drink</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-cafe">Café</span>
+            <div>
+              <div class="food-card-name">MASONRY (Canggu)</div>
+              <div class="food-card-vibe">Stylish · Modern · Coffee &amp; brunch</div>
+            </div>
+          </div>
+          <p class="food-card-desc">Formerly known as Mason — freshly renovated and one of Canggu's hottest café-restaurant glow-ups. Beautiful space, excellent coffee, creative brunch plates. Great for photos and lingering.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🥑 Avocado Tartine with Soft Egg</span><span class="price">IDR 105,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥣 Pitaya / Beach Bowl</span><span class="price">IDR 90,000</span></div>
+            <div class="food-menu-item"><span class="dish">☕ Cold Brew / Batch Brew</span><span class="price">IDR 50,000–60,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍳 Eggs Any Style + Sourdough</span><span class="price">IDR 85,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 130,000–190,000</span>
+            <span class="food-spend-note">brunch + coffee</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-beachclub">Beach Club</span>
+            <div>
+              <div class="food-card-name">FINNS Beach Club</div>
+              <div class="food-card-vibe">World's best beach club · Sunset DJ · Pan-Asian</div>
+            </div>
+          </div>
+          <p class="food-card-desc">Already on your itinerary but worth eating here too. Pan-Asian all-day menu — live pizza oven, sushi counter, fresh cocktails. Happy Hour 2-for-1. Full bar & restaurant — no entry fee for dining areas.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🍕 Wood-fired Pizza</span><span class="price">IDR 130,000–165,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍱 Sushi / Chirashizushi Bowl</span><span class="price">IDR 180,000–250,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍖 Pork Ribs (500g)</span><span class="price">IDR 230,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍹 Signature Cocktail</span><span class="price">IDR 120,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍺 Bintang Beer</span><span class="price">IDR 65,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 250,000–450,000</span>
+            <span class="food-spend-note">meal + 2–3 drinks</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── UBUD ── -->
+  <div class="food-section">
+    <div class="food-area area-ubud">
+      <div class="food-area-header">
+        <span class="area-icon">🌿</span>
+        <span>Ubud</span>
+        <span class="area-tag">Café Hopping Heaven · Wellness · Rice Field Views</span>
+      </div>
+      <div class="food-cards">
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-cafe">Café</span>
+            <div>
+              <div class="food-card-name">Pison Ubud</div>
+              <div class="food-card-vibe">Beautiful interiors · Excellent coffee · Rice paddy terrace</div>
+            </div>
+          </div>
+          <p class="food-card-desc">One of Ubud's most visited cafés and for good reason. Gorgeous space, world-class coffee from Bali & Indonesia, Japanese-influenced brunch plates. Rice paddy terrace out back. Always busy — arrive early or expect to wait.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🍞 Brioche French Toast</span><span class="price">IDR 95,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍱 Japanese Bowl (rice, egg, pickles)</span><span class="price">IDR 85,000</span></div>
+            <div class="food-menu-item"><span class="dish">☕ Single Origin Pour Over</span><span class="price">IDR 55,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥤 Fresh Coconut / Juice</span><span class="price">IDR 40,000–55,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 120,000–180,000</span>
+            <span class="food-spend-note">brunch + coffee</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-cafe">Café</span>
+            <div>
+              <div class="food-card-name">Watercress Ubud</div>
+              <div class="food-card-vibe">Farm-to-table · Local produce · Long brunch vibes</div>
+            </div>
+          </div>
+          <p class="food-card-desc">On Monkey Forest Road, farm-partnered seasonal menu. Everything sourced locally — some of the freshest produce on the island. Great for a relaxed, hearty brunch before exploring. Comes highly recommended.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🥑 Smashed Avo & Watercress</span><span class="price">IDR 100,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍳 Benny Brunch (eggs benedict)</span><span class="price">IDR 110,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥗 Harissa Chicken Open Sandwich</span><span class="price">IDR 105,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥤 Cold-pressed Juice</span><span class="price">IDR 55,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 130,000–200,000</span>
+            <span class="food-spend-note">brunch + coffee/juice</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-cafe">Café</span>
+            <div>
+              <div class="food-card-name">RÜSTERS Ubud</div>
+              <div class="food-card-vibe">Scandinavian roastery · Rice field views · Concept space</div>
+            </div>
+          </div>
+          <p class="food-card-desc">In-house roastery + Scandinavian-inspired interiors + large windows overlooking rice fields. Also has a pottery studio and concept shop. World-class coffee with fresh seasonal bites. Ideal for a slower, more design-conscious café stop.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">☕ House-roasted Espresso / Flat White</span><span class="price">IDR 50,000–65,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥐 Fresh-baked Pastry / Croissant</span><span class="price">IDR 45,000–65,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥗 Seasonal Salad Bowl</span><span class="price">IDR 110,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍷 Glass of Wine (evening)</span><span class="price">IDR 120,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 120,000–200,000</span>
+            <span class="food-spend-note">coffee + food</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-cafe">Café</span>
+            <div>
+              <div class="food-card-name">Melali Ubud</div>
+              <div class="food-card-vibe">Moroccan-inspired · Healthy · Colourful cocktail spot</div>
+            </div>
+          </div>
+          <p class="food-card-desc">Bright Moroccan interiors, colourful falafel bowls and afternoon cocktails. Comes alive in the evening. Great for a late-morning stop that turns into a lingering lunch, or pre-dinner drinks with the group.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🧆 Falafel Bowl (hummus, salad, pita)</span><span class="price">IDR 100,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥗 Moroccan Grain Salad</span><span class="price">IDR 95,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍹 Signature Cocktail</span><span class="price">IDR 100,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥤 Fresh Mint Lemonade</span><span class="price">IDR 45,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 130,000–200,000</span>
+            <span class="food-spend-note">food + drink</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-cafe">Café</span>
+            <div>
+              <div class="food-card-name">Huma Café (by Goldmine)</div>
+              <div class="food-card-vibe">Rice field panorama · Best Ubud view café · Peaceful</div>
+            </div>
+          </div>
+          <p class="food-card-desc">15 min outside Ubud town, in the middle of rice fields. The quintessential Bali café experience — no mass tourism, just rice terraces surrounding you. Opens 8 AM. Perfect for the morning stop en route from Seminyak to Ubud's main attractions.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">☕ Balinese Coffee / Latte</span><span class="price">IDR 40,000–55,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥣 Smoothie Bowl</span><span class="price">IDR 75,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥤 Fresh Juice</span><span class="price">IDR 40,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍞 Banana / Avocado Toast</span><span class="price">IDR 65,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 80,000–140,000</span>
+            <span class="food-spend-note">coffee + snack</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-restaurant">Restaurant</span>
+            <div>
+              <div class="food-card-name">Flairs Ubud</div>
+              <div class="food-card-vibe">Thai · Jungle setting · Lively &amp; Instagram-worthy</div>
+            </div>
+          </div>
+          <p class="food-card-desc">Bold Thai cuisine in an artistically designed jungle restaurant 20 min from Ubud centre. Tom Yum, Pad Thai, Som Tum and creative specials like Tom Yum Fried Rice with soft-shell crab. Vibrant and memorable. One of Ubud's most exciting new restaurants.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🍲 Tom Yum Soup</span><span class="price">IDR 95,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍜 Pad Thai Goong (prawns)</span><span class="price">IDR 110,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥗 Som Tum (green papaya salad)</span><span class="price">IDR 85,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍚 Tom Yum Fried Rice + Soft-shell Crab</span><span class="price">IDR 150,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 150,000–280,000</span>
+            <span class="food-spend-note">2 dishes + drink</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ULUWATU ── -->
+  <div class="food-section">
+    <div class="food-area area-uluwatu">
+      <div class="food-area-header">
+        <span class="area-icon">🌊</span>
+        <span>Uluwatu &amp; Jimbaran</span>
+        <span class="area-tag">Clifftop Views · Surf Vibes · Seafood</span>
+      </div>
+      <div class="food-cards">
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-restaurant">Restaurant</span>
+            <div>
+              <div class="food-card-name">Single Fin Uluwatu</div>
+              <div class="food-card-vibe">Legendary cliff bar · Surf views · Sunset sessions</div>
+            </div>
+          </div>
+          <p class="food-card-desc">Perched on the cliff above Suluban surf beach. Legendary for Sunday sunset parties but excellent any day. Casual food, great cocktails and one of the best views in Bali — watching surfers in the lineup below while sipping a cold drink.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🍔 Single Fin Burger + Fries</span><span class="price">IDR 130,000</span></div>
+            <div class="food-menu-item"><span class="dish">🌮 Fish Tacos (2 pcs)</span><span class="price">IDR 110,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍕 Stone-baked Pizza</span><span class="price">IDR 140,000–170,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍹 Sunset Cocktail</span><span class="price">IDR 120,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍺 Bintang Beer</span><span class="price">IDR 55,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 200,000–350,000</span>
+            <span class="food-spend-note">meal + 2 drinks</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-restaurant">Restaurant</span>
+            <div>
+              <div class="food-card-name">YUKI Uluwatu</div>
+              <div class="food-card-vibe">Japanese izakaya · Moody &amp; cool · Marble bar</div>
+            </div>
+          </div>
+          <p class="food-card-desc">Sleek, dimly lit izakaya with marble bar and lively open kitchen. Excellent Japanese-inspired tapas — wagyu beef sandwiches, sushi rolls, salmon skewers with yuzu. From the same team as Canggu's famous YUKI. One of Uluwatu's best tables right now.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🥩 Wagyu Beef Sandwich</span><span class="price">IDR 180,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍣 Sushi Rolls (4–6 pcs)</span><span class="price">IDR 120,000–160,000</span></div>
+            <div class="food-menu-item"><span class="dish">🐟 Salmon Skewers with Yuzu</span><span class="price">IDR 130,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍸 Japanese Cocktail</span><span class="price">IDR 130,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 250,000–400,000</span>
+            <span class="food-spend-note">tapas sharing + drinks</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-cafe">Café</span>
+            <div>
+              <div class="food-card-name">Jeffry Warung Uluwatu</div>
+              <div class="food-card-vibe">Budget gem · Ocean cliff view · Local breakfast</div>
+            </div>
+          </div>
+          <p class="food-card-desc">The best budget breakfast spot in Uluwatu — bar-style seating overlooking the Indian Ocean, watching surfers ride waves. Avocado toast, smoothie bowls, healthy juices. Everything under IDR 50,000. Unbeatable value for the view you get.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🥑 Avocado Toast</span><span class="price">IDR 45,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥣 Smoothie Bowl</span><span class="price">IDR 50,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥤 Fresh Juice / Smoothie</span><span class="price">IDR 35,000</span></div>
+            <div class="food-menu-item"><span class="dish">☕ Local Bali Coffee</span><span class="price">IDR 25,000–35,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 60,000–100,000</span>
+            <span class="food-spend-note">breakfast + coffee — best value in Uluwatu</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-restaurant">Restaurant</span>
+            <div>
+              <div class="food-card-name">Jimbaran Seafood Warungs</div>
+              <div class="food-card-vibe">Beach dining · BBQ seafood · Classic Bali experience</div>
+            </div>
+          </div>
+          <p class="food-card-desc">The classic Bali sunset seafood experience — dozens of warungs line Jimbaran Bay with tables set directly on the sand. Grilled fresh catch, satay skewers, rice, sambal. Candles and live acoustic guitar as the sun drops. Choose a warung, point at the fish display, negotiate a price and eat.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🦞 Grilled Lobster (per piece)</span><span class="price">IDR 250,000–400,000</span></div>
+            <div class="food-menu-item"><span class="dish">🦐 Grilled Tiger Prawns (6 pcs)</span><span class="price">IDR 120,000–180,000</span></div>
+            <div class="food-menu-item"><span class="dish">🐟 Whole Grilled Fish (snapper)</span><span class="price">IDR 100,000–150,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍢 Satay Skewers + Rice + Sambal</span><span class="price">IDR 50,000–80,000</span></div>
+            <div class="food-menu-item"><span class="dish">🥤 Fresh Coconut</span><span class="price">IDR 25,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 150,000–350,000</span>
+            <span class="food-spend-note">depends on seafood selection</span>
+          </div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-top">
+            <span class="food-card-type type-restaurant">Restaurant</span>
+            <div>
+              <div class="food-card-name">Osteria Luna Uluwatu</div>
+              <div class="food-card-vibe">Italian · Natural wine · Romantic · Hot new opening 2026</div>
+            </div>
+          </div>
+          <p class="food-card-desc">One of Bali's hottest new openings 2026 from the team behind YUKI and Mei Mei. Southern Italian coastal cooking — crudo di mare, fresh oysters, grilled prawns in burnt butter, and the already-famous Rigatoni Alla Vodka with stracciatella. Flowing drapes, candlelight, golden bar. Book ahead.</p>
+          <div class="food-menu">
+            <div class="food-menu-item"><span class="dish">🍝 Rigatoni Alla Vodka + Stracciatella</span><span class="price">IDR 175,000</span></div>
+            <div class="food-menu-item"><span class="dish">🦐 Grilled Prawns in Burnt Butter</span><span class="price">IDR 210,000</span></div>
+            <div class="food-menu-item"><span class="dish">🦪 Fresh Oysters (3 pcs)</span><span class="price">IDR 150,000</span></div>
+            <div class="food-menu-item"><span class="dish">🍷 Natural Wine (glass)</span><span class="price">IDR 160,000</span></div>
+          </div>
+          <div class="food-spend">
+            <span class="food-spend-label">Est. per person:</span>
+            <span class="food-spend-amount">IDR 350,000–550,000</span>
+            <span class="food-spend-note">2 dishes + wine · Book ahead!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Food disclaimer -->
+  <div class="notice-bar" style="margin-top: 28px;">
+    <strong>💡 Pro tip:</strong> All menu prices exclude 11% tax + 9% service charge (approx. +20% on top). Budget accordingly! Most cafés open from 7–8 AM. For dinner spots (Single Fin, YUKI, Osteria Luna), book ahead via WhatsApp or Instagram DM — these fill up fast.
+  </div>
+
+</div>
+</div>
+<!-- END FOOD PANEL -->
+
+<div class="footer">Bali Trip · 5 Pax · April 11–15, 2026 · All prices in IDR, estimates only.</div>
+
+<script>
+  const captions = {
+    temples:   'Includes Ubud temples & Uluwatu Temple + Kecak Dance',
+    notemples: 'No monkey forest, no ATV · Replaced with hidden waterfalls, café hopping & cliff beaches',
+    food:      'Cafés & restaurants by area · With menu items & estimated spend per person'
+  };
+
+  function setMode(mode) {
+    const body = document.body;
+    const btnT    = document.getElementById('btn-t');
+    const btnNT   = document.getElementById('btn-nt');
+    const btnFood = document.getElementById('btn-food');
+    const cap     = document.getElementById('toggle-caption');
+
+    // Reset all
+    body.classList.remove('no-temples', 'food-mode');
+    btnT.classList.remove('active-t');
+    btnNT.classList.remove('active-nt');
+    btnFood.classList.remove('active-food');
+
+    if (mode === 'notemples') {
+      body.classList.add('no-temples');
+      btnNT.classList.add('active-nt');
+    } else if (mode === 'food') {
+      body.classList.add('food-mode');
+      btnFood.classList.add('active-food');
+    } else {
+      btnT.classList.add('active-t');
+    }
+
+    cap.textContent = captions[mode];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
